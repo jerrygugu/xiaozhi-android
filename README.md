@@ -227,6 +227,8 @@ storeFile=path/to/your/keystore.jks
 
 - 提交Issue: [GitHub Issues](https://github.com/Kimi-Lou/xiaozhi-android/issues)
 - 讨论区: [GitHub Discussions](https://github.com/Kimi-Lou/xiaozhi-android/discussions)
+- QQ: 1513712845
+- 邮箱: 1513712845@qq.com
 
 ## 🗺️ 路线图
 
