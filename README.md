@@ -230,6 +230,10 @@ storeFile=path/to/your/keystore.jks
 - QQ: 1513712845
 - 邮箱: 1513712845@qq.com
 
+### QQ交流群
+
+<img src="ss.jpg" width="200" alt="QQ交流群二维码">
+
 ## 🗺️ 路线图
 
 - [ ] 支持Opus音频编解码
