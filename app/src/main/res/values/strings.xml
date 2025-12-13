@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小智助手</string>
+    <string name="connecting">连接中…</string>
+    <string name="connected">已连接</string>
+    <string name="disconnected">未连接</string>
+    <string name="listening">聆听中…</string>
+    <string name="speaking">回复中…</string>
+    <string name="press_to_talk">按住说话</string>
+    <string name="release_to_send">松开发送</string>
+    <string name="swipe_to_cancel">上滑取消</string>
+    <string name="settings">设置</string>
+    <string name="server_url">服务器地址</string>
+    <string name="token">Token</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="send_text">发送文字消息</string>
+    <string name="input_hint">输入消息…</string>
+    <string name="continuous_mode">持续对话</string>
+    <string name="manual_mode">按住说话</string>
+</resources>
