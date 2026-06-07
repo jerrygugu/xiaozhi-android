@@ -107,7 +107,7 @@ dependencies {
     implementation("cn.entertech.android:wuqi-opus:1.0.3")
     
     // Oboe low-latency audio
-    implementation("com.google.oboe:oboe:1.8.0")
+    implementation("com.google.oboe:oboe:1.10.0")
     
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
