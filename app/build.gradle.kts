@@ -101,7 +101,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     
     // Permissions
-    implementation("com.google.accompanist:accompanist-permissions:0.34.0")
+    implementation("com.google.accompanist:accompanist-permissions:0.37.3")
     
     // Opus audio codec
     implementation("cn.entertech.android:wuqi-opus:1.0.3")
