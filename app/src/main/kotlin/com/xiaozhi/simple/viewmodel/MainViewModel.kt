@@ -44,6 +44,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _activationCode = MutableStateFlow("")
     val activationCode: StateFlow<String> = _activationCode
     
+    private val _activationMessage = MutableStateFlow("")
+    val activationMessage: StateFlow<String> = _activationMessage
+    
     init {
         loadConfig()
         setupWebSocketCallbacks()
@@ -106,12 +109,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             if (otaResult.needActivation && otaResult.activationData != null) {
                 _activationRequired.value = true
                 _activationCode.value = otaResult.activationData.code
+                _activationMessage.value = otaResult.activationData.message
                 
                 android.util.Log.i("MainViewModel", "Device needs activation, code: ${otaResult.activationData.code}")
                 
-                val otaUrl = cfg.serverUrl
-                    .replace("wss://", "https://")
-                    .replace("ws://", "http://")
+                val otaUrl = OTAService.OTA_URL
                 
                 val success = activationService.processActivation(
                     activationData = otaResult.activationData,
@@ -214,6 +216,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         webSocketService.onActivationRequired = { challenge, code ->
             viewModelScope.launch {
                 _activationCode.value = code
+                _activationMessage.value = "请在 xiaozhi.me 输入验证码"
                 _activationRequired.value = true
                 startActivation(challenge, code)
             }
@@ -323,16 +326,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun startActivation(challenge: String, code: String) {
         viewModelScope.launch {
             try {
-                val cfg = _config.value
                 val activationData = ActivationService.ActivationData(
                     challenge = challenge,
                     code = code,
-                    message = "Enter code at xiaozhi.me"
+                    message = "请在 xiaozhi.me 输入验证码"
                 )
                 
-                val otaUrl = cfg.serverUrl
-                    .replace("wss://", "https://")
-                    .replace("ws://", "http://")
+                val otaUrl = OTAService.OTA_URL
                 
                 android.util.Log.i("MainViewModel", "Activating device...")
                 

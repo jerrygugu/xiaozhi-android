@@ -14,7 +14,7 @@ class OTAService(private val context: Context) {
     
     companion object {
         private const val TAG = "OTAService"
-        private const val OTA_URL = "https://api.tenclass.net/xiaozhi/ota/"
+        const val OTA_URL = "https://api.tenclass.net/xiaozhi/ota/"
     }
     
     private val gson = Gson()

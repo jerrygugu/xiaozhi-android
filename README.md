@@ -9,6 +9,22 @@
 
 [English](README_EN.md) | 简体中文
 
+## 🔗 关于小智AI
+
+本项目是基于 [小智AI](https://xiaozhi.me) 服务的**第三方Android客户端**实现。
+
+- **官方项目**: [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) (MIT License)
+- **官方服务**: [xiaozhi.me](https://xiaozhi.me)
+- **通信协议**: 遵循小智AI的WebSocket通信协议
+
+### 项目说明
+
+- 本项目是**独立开发**的第三方客户端，代码完全开源
+- 使用小智AI的开放通信协议（基于MIT许可）
+- 连接到官方 xiaozhi.me 服务器进行AI语音交互
+- 感谢小智AI团队提供的优秀开源生态和服务支持
+- 本项目与小智AI官方团队无直接隶属关系
+
 ## ✨ 功能特点
 
 ### 🎯 核心功能
@@ -196,9 +212,11 @@ storeFile=path/to/your/keystore.jks
 本项目仅供学习和研究使用，不提供任何形式的保证。
 
 - 本软件按"原样"提供，不承担任何明示或暗示的担保责任
+- 本项目是基于小智AI（xiaozhi.me）服务的**第三方客户端**
 - 使用本软件所产生的任何直接或间接后果由用户自行承担
-- 请遵守当地法律法规，不要将本项目用于任何非法用途
-- 本项目与小智AI官方无直接关联，仅为第三方开源客户端实现
+- 请遵守小智AI服务条款和当地法律法规
+- 不要将本项目用于任何非法用途
+- **本项目与小智AI官方无直接关联，仅为独立开发的开源客户端实现**
 
 如果您不同意以上条款，请勿使用本软件。
 
@@ -218,10 +236,23 @@ storeFile=path/to/your/keystore.jks
 
 ## 🙏 致谢
 
+感谢以下开源项目和服务：
+
+- **[小智AI](https://xiaozhi.me)** - 提供优秀的AI语音交互服务
+- **[xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)** - 开源通信协议与生态参考
 - [Material Design](https://m3.material.io/) - UI设计规范
 - [Jetpack Compose](https://developer.android.com/jetpack/compose) - UI框架
 - [Kotlin](https://kotlinlang.org/) - 编程语言
-- [OkHttp](https://square.github.io/okhttp/) - 网络库
+- [OkHttp](https://square.github.io/okhttp/) - 网络通信库
+- [Oboe](https://github.com/google/oboe) - 低延迟音频库
+
+### 相关项目
+
+其他使用小智AI协议的开源客户端：
+
+- [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) - ESP32硬件客户端（官方）
+- [py-xiaozhi](https://github.com/huangjunsen0406/py-xiaozhi) - Python客户端
+- [xiaozhi-linux](http://github.com/100askTeam/xiaozhi-linux) - Linux客户端
 
 ## 📞 联系方式
 

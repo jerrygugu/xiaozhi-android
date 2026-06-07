@@ -3,6 +3,7 @@ package com.xiaozhi.simple.ui.screen
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,7 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,6 +52,7 @@ fun MainScreen(
     val config by viewModel.config.collectAsState()
     val activationRequired by viewModel.activationRequired.collectAsState()
     val activationCode by viewModel.activationCode.collectAsState()
+    val activationMessage by viewModel.activationMessage.collectAsState()
 
     var showSettings by remember { mutableStateOf(false) }
     var inputText by remember { mutableStateOf("") }
@@ -250,7 +254,7 @@ fun MainScreen(
     if (activationRequired && activationCode.isNotEmpty()) {
         ActivationDialog(
             code = activationCode,
-            onDismiss = { }
+            message = activationMessage.ifEmpty { "请在 xiaozhi.me 输入验证码完成配对" }
         )
     }
 }
@@ -258,10 +262,13 @@ fun MainScreen(
 @Composable
 fun ActivationDialog(
     code: String,
-    onDismiss: () -> Unit
+    message: String
 ) {
+    val context = LocalContext.current
+    val clipboardManager = LocalClipboardManager.current
+
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { },
         title = {
             Text(
                 "设备激活",
@@ -272,26 +279,70 @@ fun ActivationDialog(
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "请在 xiaozhi.me 输入验证码",
+                    text = message,
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Gray
                 )
 
-                Text(
-                    text = code,
-                    style = MaterialTheme.typography.displayMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                )
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = code,
+                        style = MaterialTheme.typography.displayMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 16.dp)
+                    )
+                }
+
+                Button(
+                    onClick = {
+                        clipboardManager.setText(AnnotatedString(code))
+                        Toast.makeText(context, "验证码已复制，正在打开官方网页...", Toast.LENGTH_SHORT).show()
+                        // 自动跳转到官方网页
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://xiaozhi.me/"))
+                        context.startActivity(intent)
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("复制并跳转")
+                }
 
                 Text(
-                    text = "等待激活中...",
+                    text = "复制后到设置页「官方设置」打开 xiaozhi.me 输入",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
+                    color = Color.Gray,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp
+                    )
+                    Text(
+                        text = "等待激活中...",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Gray
+                    )
+                }
             }
         },
         confirmButton = { }
