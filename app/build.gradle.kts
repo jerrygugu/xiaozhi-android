@@ -95,7 +95,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     
     // JSON
-    implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.google.code.gson:gson:2.14.0")
     
     // Preferences
     implementation("androidx.datastore:datastore-preferences:1.0.0")
